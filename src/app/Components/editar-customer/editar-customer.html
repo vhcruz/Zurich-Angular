@@ -1,0 +1,13 @@
+<p>editar-customer works!</p>
+El ID del cliente es: {{id}}
+
+@if (modelo) {
+
+    <app-formulario-customer titulo="Editar Cliente" [modelo]="modelo" (posteoFormulario)="guardarCambios($event)">
+
+    </app-formulario-customer>
+    
+}
+
+
+

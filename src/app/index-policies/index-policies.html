@@ -1,0 +1,64 @@
+<p>index-policies works!</p>
+
+<button mat-flat-button color="primary" routerLink="crear">
+    Generar Póliza
+</button>
+
+@if(policies) 
+{        
+    <table mat-table [dataSource]="policies" class="mat-elevation-z8">
+        <!-- ID Column -->
+        <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef> id </th>
+            <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+        </ng-container>
+
+        <!-- Name Column -->
+        <ng-container matColumnDef="customerid">
+            <th mat-header-cell *matHeaderCellDef> customerid </th>
+            <td mat-cell *matCellDef="let element"> {{element.customerid}} </td>
+        </ng-container>
+
+        <!-- Paternal Surname Column -->
+        <ng-container matColumnDef="policytype">
+            <th mat-header-cell *matHeaderCellDef> policytype </th>
+            <td mat-cell *matCellDef="let element"> {{element.policytype}} </td>
+        </ng-container>
+
+        <!-- Maternal Surname Column -->
+        <ng-container matColumnDef="startdate">
+            <th mat-header-cell *matHeaderCellDef> startdate </th>
+            <td mat-cell *matCellDef="let element"> {{element.startdate}} </td>
+        </ng-container>
+
+        <!-- Email Column -->
+        <ng-container matColumnDef="expirydate">
+            <th mat-header-cell *matHeaderCellDef> expirydate </th>
+            <td mat-cell *matCellDef="let element"> {{element.expirydate}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="insuredamount">
+            <th mat-header-cell *matHeaderCellDef> insuredamount </th>
+            <td mat-cell *matCellDef="let element"> {{element.insuredamount}} </td>
+        </ng-container>
+       
+         <ng-container matColumnDef="state">
+            <th mat-header-cell *matHeaderCellDef> state </th>
+            <td mat-cell *matCellDef="let element"> {{element.state}} </td>
+        </ng-container>
+
+       <ng-container matColumnDef="actions"> 
+            <th mat-header-cell *matHeaderCellDef>Acciones</th>
+            <td mat-cell *matCellDef="let element">
+                <a mat-flat-button routerLink="/customers/editar/{{element.id}}"> Editar</a>
+                <button mat-flat-button class="buttonDelete" 
+                (click)="deletePolicy(element.id)" >Borrar</button>
+            </td>
+        </ng-container>
+    
+        <tr mat-header-row *matHeaderRowDef="columnsToDisplay"></tr>
+        <tr mat-row *matRowDef="let row; columns: columnsToDisplay;"></tr>
+
+    </table>
+}
+

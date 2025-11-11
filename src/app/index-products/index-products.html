@@ -1,0 +1,69 @@
+<p>index-products works! Clientes</p>
+
+<button mat-flat-button color="primary" routerLink="crear">
+    Crear Cliente
+</button>
+
+@if(customers) 
+{        
+    <table mat-table [dataSource]="customers" class="mat-elevation-z8">
+        <!-- ID Column -->
+        <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef> id </th>
+            <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="rfc">
+            <th mat-header-cell *matHeaderCellDef> RFC </th>
+            <td mat-cell *matCellDef="let element"> {{element.rfc}} </td>
+        </ng-container>
+
+        <!-- Name Column -->
+        <ng-container matColumnDef="firstName">
+            <th mat-header-cell *matHeaderCellDef> Nombre </th>
+            <td mat-cell *matCellDef="let element"> {{element.firstName}} </td>
+        </ng-container>
+
+        <!-- Paternal Surname Column -->
+        <ng-container matColumnDef="paternal_surname">
+            <th mat-header-cell *matHeaderCellDef> Apellido_Paterno </th>
+            <td mat-cell *matCellDef="let element"> {{element.paternal_surname}} </td>
+        </ng-container>
+
+        <!-- Maternal Surname Column -->
+        <ng-container matColumnDef="maternal_surname">
+            <th mat-header-cell *matHeaderCellDef> Apellido_Materno </th>
+            <td mat-cell *matCellDef="let element"> {{element.maternal_surname}} </td>
+        </ng-container>
+
+        <!-- Email Column -->
+        <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef> Email </th>
+            <td mat-cell *matCellDef="let element"> {{element.email}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="cellPhone">
+            <th mat-header-cell *matHeaderCellDef> Celular </th>
+            <td mat-cell *matCellDef="let element"> {{element.cellPhone}} </td>
+        </ng-container>
+       
+         <ng-container matColumnDef="homePhone">
+            <th mat-header-cell *matHeaderCellDef> Telefono_Casa </th>
+            <td mat-cell *matCellDef="let element"> {{element.homePhone}} </td>
+        </ng-container>
+
+       <ng-container matColumnDef="actions"> 
+            <th mat-header-cell *matHeaderCellDef>Acciones</th>
+            <td mat-cell *matCellDef="let element">
+                <a mat-flat-button routerLink="/customers/editar/{{element.id}}"> Editar</a>
+                <button mat-flat-button class="buttonDelete" 
+                (click)="deleteCustomer(element.id)" >Borrar</button>
+            </td>
+        </ng-container>
+    
+        <tr mat-header-row *matHeaderRowDef="columnsToDisplay"></tr>
+        <tr mat-row *matRowDef="let row; columns: columnsToDisplay;"></tr>
+
+    </table>
+}
+

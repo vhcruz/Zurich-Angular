@@ -1,0 +1,8 @@
+<mat-form-field style="width: 350px;">
+  <mat-label>Tipo de póliza</mat-label>
+  <mat-select>
+    @for (type of polizaTypes; track $index) {
+      <mat-option [value]="type.id">{{type.description}}</mat-option>
+    }
+  </mat-select>
+</mat-form-field>

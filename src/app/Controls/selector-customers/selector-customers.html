@@ -1,0 +1,18 @@
+<!--<p>selector-customers worksssssss!</p>
+<mat-form-field>
+  <mat-label>Customers</mat-label>
+  <mat-select>
+    @for (clima of climas; track $index) {
+      <mat-option [value]="clima.temperatureC">{{clima.viewValue}}</mat-option>
+    }
+  </mat-select>
+</mat-form-field>
+-->
+<mat-form-field style="width: 350px;">
+  <mat-label>Clientes</mat-label>
+  <mat-select>
+    @for (cust of customers; track $index) {
+      <mat-option [value]="cust.rfc">{{cust.rfc + '-' + cust.firstName +  ' ' + cust.paternal_surname +  ' ' + cust.maternal_surname}}</mat-option>
+    }
+  </mat-select>
+</mat-form-field>

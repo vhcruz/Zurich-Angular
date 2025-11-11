@@ -1,0 +1,4 @@
+{
+    "appService.defaultWebAppToDeploy": "/subscriptions/83ac5a0c-d588-418e-a50b-1a0897469eb2/resourceGroups/ZurichGR/providers/Microsoft.Web/sites/ZurichAngular",
+    "appService.deploySubpath": "."
+}

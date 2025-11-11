@@ -1,0 +1,21 @@
+<form (submit)= "guardarCambios()" [formGroup]="formulario">
+     
+    <app-selector-customers [formControl]="this.formulario.controls.customerid">Seleccione un cliente
+        
+    </app-selector-customers>
+    <br>
+    <app-selector></app-selector>
+    <br>
+    <app-date-picker>Selecciona fecha</app-date-picker>
+    <br>
+    <br>
+    <mat-form-field appearance="outline" style="width: 350px;">
+        <mat-label>Monto Asegurado</mat-label>
+        <input matInput [formControl]="formulario.controls.insuredamount" matInput name="Monto">
+    </mat-form-field>
+    <br>
+    <app-selector-polizastatus></app-selector-polizastatus>
+    <br>
+    <button mat-flat-button color="primary" type="submit">Guardar</button>
+    <a mat-stroked-button routerLink="/polizas">Cancelar</a>
+</form>

@@ -1,0 +1,44 @@
+<p>formulario-customer works!</p>
+
+<h2>{{titulo}}</h2>
+
+<form (submit)= "guardarCambios()" [formGroup]="formulario">
+    <mat-form-field appearance="outline" width="100%">
+        <mat-label>RFC</mat-label>
+        <input matInput [formControl]="formulario.controls.rfc" matInput name="RFC">
+    </mat-form-field>
+    <br>
+    <mat-form-field appearance="outline" width="100%">
+        <mat-label>Nombre</mat-label>
+        <input matInput [formControl]="formulario.controls.firstName" matInput name="nombre">
+    </mat-form-field>
+    <br>
+    <mat-form-field appearance="outline">
+        <mat-label>Apellido Paterno</mat-label>
+        <input matInput [formControl]="formulario.controls.paternal_surname" name="paterno">
+    </mat-form-field>
+    <br>
+    <mat-form-field appearance="outline">
+        <mat-label>Apellido Materno</mat-label>
+        <input matInput [formControl]="formulario.controls.maternal_surname" name="materno">
+    </mat-form-field>
+    <br>
+    <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput [formControl]="formulario.controls.email" name="email">
+    </mat-form-field>
+    <br>
+    <mat-form-field appearance="outline">
+        <mat-label>Celular</mat-label>
+        <input matInput [formControl]="formulario.controls.cellPhone" name="celular">
+    </mat-form-field>
+    <br>
+    <mat-form-field appearance="outline">
+        <mat-label>Número local</mat-label>
+        <input matInput [formControl]="formulario.controls.homePhone" name="localNumber">
+    </mat-form-field>
+    <br>
+    <button mat-flat-button color="primary" type="submit">Guardar</button>
+    <a mat-stroked-button routerLink="/customers">Cancelar</a>
+</form>
+
